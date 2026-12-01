@@ -1,5 +1,5 @@
-select distinct
-    id          as employees_id,
+select
+    id          as employee_id,
     company,
     last_name,
     first_name,
