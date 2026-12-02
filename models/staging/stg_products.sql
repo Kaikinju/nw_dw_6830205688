@@ -1,6 +1,7 @@
 select
-    cast(split_part(supplier_ids, ';', 1) as integer)   as supplier_id,
-    id                                                  as product_id,
+    supplier_ids,
+    cast(split_part(supplier_ids, ';', 1) as integer)                   as supplier_id,
+    id                                                                  as product_id,
     product_code,
     product_name,
     description,
@@ -9,9 +10,8 @@ select
     reorder_level,
     target_level,
     quantity_per_unit,
-    discontinued = 1,
+    cast(discontinued as boolean)                                       as discontinued,
     minimum_reorder_quantity,
-    case when category = 'Dairy' then 'Dairy products'
-         else category end                              as category,
+    replace(category, '`dl_northwind`.`products`','Dairy products')     as category,
     attachments
 from {{source('raw', 'products')}}
